@@ -19,7 +19,14 @@ export async function renderHyperframesVideo(
   await fs.mkdir(path.dirname(resolvedOutput), { recursive: true });
 
   const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
-  const args = ["hyperframes", "render", resolvedProject, "-o", resolvedOutput];
+  const args = [
+    "hyperframes",
+    "render",
+    resolvedProject,
+    "-o",
+    resolvedOutput,
+    "--experimental-fast-capture=false",
+  ];
 
   return new Promise((resolve, reject) => {
     let stdout = "";
@@ -27,7 +34,10 @@ export async function renderHyperframesVideo(
 
     const proc = spawn(npxCmd, args, {
       cwd: process.cwd(),
-      env: { ...process.env },
+      env: {
+        ...process.env,
+        PRODUCER_EXPERIMENTAL_FAST_CAPTURE: "false",
+      },
       shell: true,
     });
 

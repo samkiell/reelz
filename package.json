@@ -8,11 +8,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "npx tsx scripts/test-units.js",
+    "test": "pnpm exec tsx scripts/test-units.js",
     "smoke:render": "node scripts/smoke-render.js",
-    "bootstrap": "npx tsx scripts/bootstrap.ts",
+    "bootstrap": "pnpm exec tsx scripts/bootstrap.ts",
     "db:push": "prisma db push",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -37,5 +38,6 @@
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3"
-  }
+  },
+  "packageManager": "pnpm@10.26.1"
 }

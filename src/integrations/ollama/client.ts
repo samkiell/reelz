@@ -6,6 +6,14 @@ export interface GenerateScriptOptions {
   tone?: string;
 }
 
+/** Scene count and narration word budget for a target duration. */
+export function scriptPlan(durationSeconds: number): { numScenes: number; wordLimit: string } {
+  if (durationSeconds <= 15) return { numScenes: 2, wordLimit: "25-35 words across all scenes" };
+  if (durationSeconds <= 30) return { numScenes: 4, wordLimit: "60-75 words across all scenes" };
+  if (durationSeconds <= 45) return { numScenes: 5, wordLimit: "90-110 words" };
+  return { numScenes: 6, wordLimit: "120-140 words" };
+}
+
 export async function generateOllamaScript(
   options: GenerateScriptOptions
 ): Promise<ScriptDocument> {
@@ -14,17 +22,17 @@ export async function generateOllamaScript(
   const duration = options.targetSeconds || 30;
   const tone = options.tone || "informative and engaging";
 
-  const numScenes = duration <= 30 ? 4 : duration <= 45 ? 5 : 6;
+  const { numScenes, wordLimit } = scriptPlan(duration);
 
   const systemPrompt = `You are a viral YouTube Shorts scriptwriter and director.
 Create a high-retention, original vertical video script about: "${options.topic}".
-Target duration: ~${duration} seconds.
+Target duration: ~${duration} seconds (~${wordLimit}).
 Tone: ${tone}.
 
 Requirements:
 1. Return STRICT valid JSON only. No markdown fences, no conversational preamble.
 2. Hook must be arresting in the first 2 seconds.
-3. Provide exactly ${numScenes} distinct scenes.
+3. Provide exactly ${numScenes} distinct scenes. Keep narration concise so spoken audio fits within ~${duration} seconds.
 4. Each scene must have:
    - "id": unique string like "scene_1"
    - "order": integer (1 to ${numScenes})

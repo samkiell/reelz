@@ -43,7 +43,10 @@ export async function generateKokoroAudio(
   return new Promise((resolve, reject) => {
     const proc = spawn(pythonPath, args, {
       cwd: process.cwd(),
-      env: { ...process.env },
+      env: {
+        ...process.env,
+        HF_HUB_OFFLINE: "1",
+      },
     });
 
     let stdout = "";

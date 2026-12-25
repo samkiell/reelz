@@ -299,7 +299,7 @@ function generateCompositionHtml({
 </style>
 </head>
 <body>
-<div id="canvas">
+<div id="canvas" data-composition-id="main" data-width="1080" data-height="1920">
   <div id="progress-track"><div id="progress-bar"></div></div>
 
   <div id="header">

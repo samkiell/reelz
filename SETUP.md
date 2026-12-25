@@ -41,14 +41,19 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 Copy-Item .env.example .env
 ```
 
-Set only truly needed credentials. For the baseline, leave Groq, Pexels, YouTube blank. Set `AUTH_SECRET` to a cryptographically random value. Use a local bootstrap command for the first username/password, not hardcoded credentials.
+Set only truly needed credentials. For the baseline, leave Groq, Pexels, YouTube blank. Set `AUTH_SECRET` to a cryptographically random value. Use a local bootstrap command for the first username/password, not hardcoded credentials:
+
+```powershell
+pnpm bootstrap <username> <password>   # creates the admin; no default password
+pnpm bootstrap <username> <new-password> --reset-password   # only way to reset an existing password
+```
 
 ## 3. Install/reuse video components
 
 - Adapt `samkiell/Generate-Videos-with-HTML/scripts/kokoro-tts.py` and existing HyperFrames Classic template, including credits/LICENSE where needed.
 - Install `kokoro`, `python-dotenv`, `numpy`, `soundfile`, `espeak-ng` following verified prerequisites from the existing project.
 - Ensure local template renderer works without Claude, Groq, Grok, Pexels or another provider login.
-- Verify that `npx hyperframes render` is compatible with the adapted composition and creates an actual MP4; document any compatibility changes.
+- Verify that `pnpm exec hyperframes render` is compatible with the adapted composition and creates an actual MP4; document any compatibility changes.
 
 ## 4. Optional stock-video rendering (P1)
 
