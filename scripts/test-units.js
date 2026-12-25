@@ -1,7 +1,8 @@
 /**
  * Reelz Unit Tests: Schemas, Auth, Storage, and Database.
  */
-import { ScriptDocumentSchema, SceneSchema, VideoCreateInputSchema } from "../src/lib/schemas.js";
+import { ScriptDocumentSchema, SceneSchema, VideoCreateInputSchema, VideoPatchInputSchema } from "../src/lib/schemas.js";
+import { scriptPlan } from "../src/integrations/ollama/client.js";
 import { hashPassword, comparePassword, createSessionToken, verifySessionToken } from "../src/lib/auth.js";
 import { getVideoStorageDir, getVideoOutputPath } from "../src/lib/storage.js";
 import { db } from "../src/lib/db.js";
@@ -48,6 +49,10 @@ async function runUnitTests() {
 
   const shortVideoInput = VideoCreateInputSchema.safeParse({ topic: "Quick Fact", targetSeconds: 15 });
   assert(shortVideoInput.success && shortVideoInput.data.targetSeconds === 15, "VideoCreateInputSchema accepts 15s duration");
+  assert(VideoPatchInputSchema.safeParse({ targetSeconds: 15 }).success, "VideoPatchInputSchema accepts 15s duration");
+  assert(!VideoCreateInputSchema.safeParse({ topic: "x", targetSeconds: 20 }).success, "VideoCreateInputSchema rejects unsupported durations");
+  assert(scriptPlan(15).numScenes === 2, "scriptPlan(15) uses 2 scenes");
+  assert(scriptPlan(30).numScenes === 4 && scriptPlan(45).numScenes === 5 && scriptPlan(60).numScenes === 6, "scriptPlan scene counts for 30/45/60s");
 
   // 2. AUTH
   console.log("\n[2] Testing Authentication...");

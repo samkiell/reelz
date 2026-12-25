@@ -41,7 +41,12 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 Copy-Item .env.example .env
 ```
 
-Set only truly needed credentials. For the baseline, leave Groq, Pexels, YouTube blank. Set `AUTH_SECRET` to a cryptographically random value. Use a local bootstrap command for the first username/password, not hardcoded credentials.
+Set only truly needed credentials. For the baseline, leave Groq, Pexels, YouTube blank. Set `AUTH_SECRET` to a cryptographically random value. Use a local bootstrap command for the first username/password, not hardcoded credentials:
+
+```powershell
+pnpm bootstrap <username> <password>   # creates the admin; no default password
+pnpm bootstrap <username> <new-password> --reset-password   # only way to reset an existing password
+```
 
 ## 3. Install/reuse video components
 

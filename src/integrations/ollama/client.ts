@@ -6,6 +6,14 @@ export interface GenerateScriptOptions {
   tone?: string;
 }
 
+/** Scene count and narration word budget for a target duration. */
+export function scriptPlan(durationSeconds: number): { numScenes: number; wordLimit: string } {
+  if (durationSeconds <= 15) return { numScenes: 2, wordLimit: "25-35 words across all scenes" };
+  if (durationSeconds <= 30) return { numScenes: 4, wordLimit: "60-75 words across all scenes" };
+  if (durationSeconds <= 45) return { numScenes: 5, wordLimit: "90-110 words" };
+  return { numScenes: 6, wordLimit: "120-140 words" };
+}
+
 export async function generateOllamaScript(
   options: GenerateScriptOptions
 ): Promise<ScriptDocument> {
@@ -14,8 +22,7 @@ export async function generateOllamaScript(
   const duration = options.targetSeconds || 30;
   const tone = options.tone || "informative and engaging";
 
-  const numScenes = duration <= 15 ? 2 : duration <= 30 ? 4 : duration <= 45 ? 5 : 6;
-  const wordLimit = duration <= 15 ? "25-35 words across all scenes" : duration <= 30 ? "60-75 words across all scenes" : duration <= 45 ? "90-110 words" : "120-140 words";
+  const { numScenes, wordLimit } = scriptPlan(duration);
 
   const systemPrompt = `You are a viral YouTube Shorts scriptwriter and director.
 Create a high-retention, original vertical video script about: "${options.topic}".
