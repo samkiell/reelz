@@ -25,7 +25,7 @@ export const VideoCreateInputSchema = z.object({
   topic: z.string().optional().default(""),
   script: z.string().optional(),
   title: z.string().optional(),
-  targetSeconds: z.union([z.literal(30), z.literal(45), z.literal(60)]).default(30),
+  targetSeconds: z.union([z.literal(15), z.literal(30), z.literal(45), z.literal(60)]).default(30),
   provider: z.enum(["ollama", "manual", "groq"]).default("ollama"),
   voice: z.string().default("af_heart"),
 });
@@ -34,7 +34,7 @@ export type VideoCreateInput = z.infer<typeof VideoCreateInputSchema>;
 
 export const VideoPatchInputSchema = z.object({
   title: z.string().min(1).max(100).optional(),
-  targetSeconds: z.union([z.literal(30), z.literal(45), z.literal(60)]).optional(),
+  targetSeconds: z.union([z.literal(15), z.literal(30), z.literal(45), z.literal(60)]).optional(),
   voice: z.string().optional(),
   script: ScriptDocumentSchema.optional(),
 });

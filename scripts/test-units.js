@@ -46,6 +46,9 @@ async function runUnitTests() {
   assert(ScriptDocumentSchema.safeParse(validScript).success, "ScriptDocumentSchema parses valid document");
   assert(!ScriptDocumentSchema.safeParse({ title: "" }).success, "ScriptDocumentSchema rejects empty title");
 
+  const shortVideoInput = VideoCreateInputSchema.safeParse({ topic: "Quick Fact", targetSeconds: 15 });
+  assert(shortVideoInput.success && shortVideoInput.data.targetSeconds === 15, "VideoCreateInputSchema accepts 15s duration");
+
   // 2. AUTH
   console.log("\n[2] Testing Authentication...");
   const password = "SuperSecretPassword123!";

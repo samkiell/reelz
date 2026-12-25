@@ -9,7 +9,7 @@ export default function CreateShortPage() {
   const [mode, setMode] = useState<"ollama" | "manual">("ollama");
   const [topic, setTopic] = useState("");
   const [script, setScript] = useState("");
-  const [targetSeconds, setTargetSeconds] = useState<30 | 45 | 60>(30);
+  const [targetSeconds, setTargetSeconds] = useState<15 | 30 | 45 | 60>(30);
   const [voice, setVoice] = useState("af_heart");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -138,12 +138,12 @@ export default function CreateShortPage() {
             <Clock className="w-4 h-4 text-blue-400" />
             <span>Target Duration</span>
           </label>
-          <div className="grid grid-cols-3 gap-3">
-            {[30, 45, 60].map((sec) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {[15, 30, 45, 60].map((sec) => (
               <button
                 key={sec}
                 type="button"
-                onClick={() => setTargetSeconds(sec as 30 | 45 | 60)}
+                onClick={() => setTargetSeconds(sec as 15 | 30 | 45 | 60)}
                 className={`py-3 px-4 rounded-xl border text-center font-bold text-sm transition-all ${
                   targetSeconds === sec
                     ? "bg-blue-600/20 border-blue-500 text-white"
@@ -152,7 +152,7 @@ export default function CreateShortPage() {
               >
                 <div>~{sec} seconds</div>
                 <div className="text-[11px] font-normal text-[#64748B] mt-0.5">
-                  {sec === 30 ? "4 scenes" : sec === 45 ? "5 scenes" : "6 scenes"}
+                  {sec === 15 ? "2 scenes" : sec === 30 ? "4 scenes" : sec === 45 ? "5 scenes" : "6 scenes"}
                 </div>
               </button>
             ))}

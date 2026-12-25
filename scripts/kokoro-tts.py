@@ -89,7 +89,20 @@ def main() -> int:
         print(f"ERROR: missing Kokoro dependency ({exc})", file=sys.stderr)
         return 3
 
+    os.environ["HF_HUB_OFFLINE"] = "1"
     pipeline = KPipeline(lang_code=lang_code)
+
+    # Pre-validate voice and fall back to af_heart if missing or offline
+    try:
+        pipeline.load_voice(voice)
+    except Exception as voice_err:
+        print(f"Warning: Could not load voice '{voice}' ({voice_err}). Falling back to 'af_heart'.", file=sys.stderr)
+        voice = "af_heart"
+        try:
+            pipeline.load_voice("af_heart")
+        except Exception as fallback_err:
+            print(f"Warning: Fallback voice error: {fallback_err}", file=sys.stderr)
+
     audio_chunks: list[np.ndarray] = []
     words: list[dict] = []
     cumulative_time = 0.0

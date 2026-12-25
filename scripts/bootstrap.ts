@@ -13,12 +13,17 @@ async function main() {
   console.log(`[Bootstrap] Creating admin account for '${username}'...`);
 
   const existing = await db.user.findUnique({ where: { username } });
+  const passwordHash = await hashPassword(password);
+
   if (existing) {
-    console.log(`[Bootstrap] User '${username}' already exists.`);
+    await db.user.update({
+      where: { username },
+      data: { passwordHash },
+    });
+    console.log(`✔ User '${username}' password updated successfully!`);
     return;
   }
 
-  const passwordHash = await hashPassword(password);
   const user = await db.user.create({
     data: {
       username,
